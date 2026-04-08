@@ -1,0 +1,336 @@
+:root {
+  --bg-color: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --accent-color: #3498db;
+  --text-main: #ffffff;
+  --text-dim: #a0a0a0;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* HERO */
+/* HERO SECTION CUSTOMIZATION */
+.hero {
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #0f0f0f 100%);
+    overflow: hidden; 
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-container {
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* LANYARD 3D SETUP */
+.lanyard-wrapper {
+    position: relative;
+    width: 350px; 
+    height: 480px;
+    perspective: 1000px; 
+    cursor: grab;
+}
+
+.lanyard-wrapper:active {
+    cursor:pointer;
+}
+
+/* Kartu Utama yang Berputar */
+.lanyard-card {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    
+    position: relative;
+    transform-style: preserve-3d; /* Penting untuk elemen anak 3D */
+    overflow: hidden;
+    
+    /* Transisi halus saat mouse dilepas */
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); 
+}
+
+/* Elemen Kilauan (Glare) */
+.lanyard-glare {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%);
+    border-radius: 20px;
+    opacity: 0; 
+    pointer-events: none;
+    z-index: 5;
+    transform: translateZ(1px);
+    transition: opacity 0.3s ease;
+}
+
+/* Konten Lanyard */
+.lanyard-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.lanyard-header {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.lanyard-hole {
+    width: 60px;
+    height: 12px;
+    background: #000;
+    border-radius: 10px;
+    border: 3px solid #333;
+}
+
+.lanyard-profile-img {
+    width: 200px;
+    height: 1000px;
+    border-radius: 20%;
+    overflow: hidden;
+    border: 5px solid #252525;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    margin-bottom: 30px;
+}
+
+.lanyard-profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lanyard-info {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.lanyard-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.lanyard-title {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.lanyard-id {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-family: monospace;
+}
+
+.lanyard-footer {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.lanyard-tech {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+
+.hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03); 
+    letter-spacing: -5px;
+    z-index: -1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* RESPONSIVE DESIGNS */
+@media (max-width: 576px) {
+    .lanyard-wrapper {
+        width: 280px;
+        height: 420px;
+    }
+    .lanyard-name { font-size: 1.6rem; }
+    .lanyard-profile-img { width: 140px; height: 140px; }
+    .hero-bg-text { font-size: 5rem; }
+}
+.hero h1 {
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: var(--accent-color);
+}
+
+/* CARD CUSTOMIZATION */
+.card {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-color);
+}
+
+.card-header-custom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 20px 0 20px;
+}
+
+.icon { font-size: 1.4rem; }
+
+/* PROJECT CARD */
+.project-card {
+    overflow: hidden;
+}
+
+.project-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.view-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* TIMELINE STYLES */
+.timeline-item {
+    margin-bottom: 20px;
+    border-left: 2px solid #333;
+    padding-left: 15px;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.role {
+    display: block;
+    font-weight: 700;
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.place {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+/* SECTION HEADING */
+.section-heading {
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+}
+
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+}
+.delay { animation-delay: 0.5s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tech-stack-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tech-badge {
+    background: rgba(52, 152, 219, 0.1); /* Warna biru aksen transparan */
+    color: var(--accent-color);
+    padding: 6px 14px;
+    border-radius: 50px; /* Membuat bentuk pill */
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.tech-badge:hover {
+    background: var(--accent-color);
+    color: #fff;
+    transform: translateY(-2px);
+}
